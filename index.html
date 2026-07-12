@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Wingo">
+  <meta name="description" content="Apprends l’anglais hors connexion avec Wingo, ton prof robot.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="mascot.svg">
+  <link rel="icon" href="mascot.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Wingo — Anglais en poche</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="homeBtn" aria-label="Accueil"><span class="brand-dot">W</span><span class="brand-copy"><span>Wingo</span><small>v1.2</small></span></button>
+      <div class="top-actions">
+        <button class="pill" id="progressBtn" aria-label="Voir ma progression"><span>🏆</span> <strong id="masteredBadge">0</strong></button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Réglages">⚙️</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="screen active" id="learnScreen" aria-labelledby="screenTitle">
+        <div class="hero">
+          <div class="mascot welcome" id="mascot" role="img" aria-label="Wingo, le professeur robot"></div>
+          <div class="speech">
+            <p class="eyebrow">TON PROF D’ANGLAIS</p>
+            <h1 id="screenTitle">Salut, moi c’est Wingo&nbsp;! 👋</h1>
+            <p id="botIntro">Choisis une aventure. Je m’occupe du reste&nbsp;!</p>
+          </div>
+        </div>
+        <div id="topicArea">
+          <div class="section-heading"><div><p class="eyebrow">À TOI DE JOUER</p><h2>Que veux-tu apprendre&nbsp;?</h2></div><button class="text-btn" id="importBtn">＋ Ajouter une liste</button></div>
+          <div class="topic-grid" id="topicGrid"></div>
+        </div>
+
+        <div class="quiz-card hidden" id="quizCard">
+          <div class="quiz-meta"><button class="quit-btn" id="quitBtn">← Quitter</button><span id="roundLabel">Mot 1</span><span id="livesLabel">🔥 0</span></div>
+          <div class="progress-track"><div id="roundProgress"></div></div>
+          <div class="word-visual" id="wordVisual" aria-hidden="true">🍎</div>
+          <p class="prompt-label">Comment dit-on en anglais…</p>
+          <h2 class="prompt-word" id="promptWord">une pomme</h2>
+          <button class="listen-btn hidden" id="listenBtn" aria-label="Écouter le mot anglais">🔊 Écouter</button>
+          <form id="answerForm" autocomplete="off">
+            <label class="sr-only" for="answerInput">Ta réponse en anglais</label>
+            <input id="answerInput" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Écris ta réponse…">
+            <button type="submit" id="submitBtn">Valider <span>→</span></button>
+          </form>
+          <div class="feedback hidden" id="feedback" role="status"></div>
+        </div>
+      </section>
+
+      <section class="screen" id="progressScreen">
+        <div class="page-head"><button class="back-btn" data-back>←</button><div><p class="eyebrow">MON PARCOURS</p><h1>Regarde tout ce chemin&nbsp;! 🚀</h1></div></div>
+        <div class="stats-grid">
+          <div class="stat-card purple"><span>🧠</span><strong id="statMastered">0</strong><small>mots appris</small></div>
+          <div class="stat-card yellow"><span>⚡</span><strong id="statAccuracy">0%</strong><small>du premier coup</small></div>
+          <div class="stat-card mint"><span>📚</span><strong id="statSessions">0</strong><small>sessions finies</small></div>
+        </div>
+        <div class="panel"><h2>Ta progression</h2><div class="timeline" id="timeline"></div></div>
+        <div class="panel"><h2>Par thème</h2><div id="themeStats"></div></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+    <div class="modal-card"><div class="mascot celebrate"></div><p class="eyebrow">SESSION TERMINÉE</p><h2 id="summaryTitle">Super boulot&nbsp;!</h2><p id="summaryText"></p><div class="mini-stats" id="summaryStats"></div><button class="primary-btn" id="summaryClose">Continuer</button></div>
+  </div>
+  <div class="modal hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card settings"><button class="modal-x" data-close="settingsModal">×</button><h2 id="settingsTitle">Réglages</h2><label class="toggle-row"><span><strong>Mode sombre</strong><small>Plus doux pour les yeux</small></span><input type="checkbox" id="darkToggle"></label><label class="toggle-row"><span><strong>Lire les réponses</strong><small>Prononciation anglaise</small></span><input type="checkbox" id="speechToggle" checked></label><button class="danger-btn" id="resetBtn">Effacer ma progression</button><p class="version">Wingo fonctionne hors connexion • v1.2</p></div>
+  </div>
+  <input class="hidden" type="file" id="fileInput" accept="application/json,.json">
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
