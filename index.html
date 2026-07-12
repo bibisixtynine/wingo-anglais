@@ -11,13 +11,13 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="mascot.svg">
   <link rel="icon" href="mascot.svg">
-  <link rel="stylesheet" href="styles.css?v=1.5">
+  <link rel="stylesheet" href="styles.css?v=1.6">
   <title>Wingo — Anglais en poche</title>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <button class="brand" id="homeBtn" aria-label="Accueil"><span class="brand-dot">W</span><span class="brand-copy"><span>Wingo</span><small>v1.5</small></span></button>
+      <button class="brand" id="homeBtn" aria-label="Accueil"><span class="brand-dot">W</span><span class="brand-copy"><span>Wingo</span><small>v1.6</small></span></button>
       <div class="top-actions">
         <button class="pill" id="progressBtn" aria-label="Voir ma progression"><span>🏆</span> <strong id="masteredBadge">0</strong></button>
         <button class="icon-btn" id="settingsBtn" aria-label="Réglages">⚙️</button>
@@ -72,16 +72,22 @@
     <div class="modal-card"><div class="mascot celebrate"></div><p class="eyebrow">SESSION TERMINÉE</p><h2 id="summaryTitle">Super boulot&nbsp;!</h2><p id="summaryText"></p><div class="mini-stats" id="summaryStats"></div><button class="primary-btn" id="summaryClose">Continuer</button></div>
   </div>
   <div class="modal hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-    <div class="modal-card settings"><button class="modal-x" data-close="settingsModal">×</button><h2 id="settingsTitle">Réglages</h2><label class="toggle-row"><span><strong>Mode sombre</strong><small>Plus doux pour les yeux</small></span><input type="checkbox" id="darkToggle"></label><label class="toggle-row"><span><strong>Lire les réponses</strong><small>Prononciation anglaise</small></span><input type="checkbox" id="speechToggle" checked></label><div class="update-box hidden" id="updateBox"><strong id="updateTitle">Une nouvelle version est disponible</strong><small id="updateText">Charge la dernière version de Wingo.</small><button class="update-btn" id="updateBtn">Charger la mise à jour</button></div><button class="danger-btn" id="resetBtn">Effacer ma progression</button><p class="version">Wingo fonctionne hors connexion • v1.5</p></div>
+    <div class="modal-card settings"><button class="modal-x" data-close="settingsModal">×</button><h2 id="settingsTitle">Réglages</h2><label class="toggle-row"><span><strong>Mode sombre</strong><small>Plus doux pour les yeux</small></span><input type="checkbox" id="darkToggle"></label><label class="toggle-row"><span><strong>Lire les réponses</strong><small>Prononciation anglaise</small></span><input type="checkbox" id="speechToggle" checked></label><div class="update-box hidden" id="updateBox"><strong id="updateTitle">Une nouvelle version est disponible</strong><small id="updateText">Charge la dernière version de Wingo.</small><button class="update-btn" id="updateBtn">Charger la mise à jour</button></div><button class="danger-btn" id="resetBtn">Effacer ma progression</button><p class="version">Wingo fonctionne hors connexion • v1.6</p></div>
   </div>
   <div class="modal hidden" id="addListModal" role="dialog" aria-modal="true" aria-labelledby="addListTitle">
-    <div class="modal-card list-center"><button class="modal-x" data-close="addListModal">×</button><p class="eyebrow">MES LISTES</p><h2 id="addListTitle">Ajouter une liste</h2><p>Crée ta propre aventure ou importe une liste partagée.</p><div class="list-actions"><button class="choice-btn" id="createListBtn"><span>✍️</span><strong>Créer une liste</strong><small>Ajoute tes mots et partage-les</small></button><button class="choice-btn" id="importListBtn"><span>📥</span><strong>Importer un fichier</strong><small>Ouvre une liste Wingo en JSON</small></button></div><div class="saved-lists hidden" id="savedLists"><h3>Listes à partager</h3><div id="savedListItems"></div></div></div>
+    <div class="modal-card list-center"><button class="modal-x" data-close="addListModal">×</button><p class="eyebrow">MES LISTES</p><h2 id="addListTitle">Ajouter une liste</h2><p>Crée ta propre aventure ou importe une liste partagée.</p><div class="list-actions"><button class="choice-btn" id="createListBtn"><span>✍️</span><strong>Créer une liste</strong><small>Ajoute tes mots et partage-les</small></button><button class="choice-btn" id="importListBtn"><span>📥</span><strong>Importer un fichier</strong><small>Ouvre une liste Wingo en JSON</small></button></div><div class="saved-lists hidden" id="savedLists"><h3>Listes à partager</h3><div id="savedListItems"></div></div><div class="saved-lists hidden" id="archivedLists"><h3>Listes archivées</h3><div id="archivedListItems"></div></div></div>
   </div>
   <div class="modal hidden" id="creatorModal" role="dialog" aria-modal="true" aria-labelledby="creatorTitle">
     <div class="modal-card creator-card"><button class="modal-x" data-close="creatorModal">×</button><p class="eyebrow">NOUVELLE AVENTURE</p><h2 id="creatorTitle">Créer une liste</h2><form id="creatorForm"><div class="creator-head"><label><span>Nom de la liste</span><input id="creatorName" required maxlength="50" placeholder="Ex. Les couleurs"></label><label class="emoji-field"><span>Emoji</span><input id="creatorEmoji" maxlength="8" value="📘" aria-label="Emoji de la liste"></label></div><div class="creator-words" id="creatorWords"></div><button type="button" class="add-word-btn" id="addWordBtn">＋ Ajouter un mot</button><p class="creator-error hidden" id="creatorError" role="alert"></p><div class="creator-actions"><button type="submit" class="secondary-btn" id="creatorSaveBtn">Enregistrer</button><button type="submit" class="primary-btn" id="creatorShareBtn">Enregistrer et partager</button></div></form></div>
   </div>
+  <div class="modal hidden" id="topicOptionsModal" role="dialog" aria-modal="true" aria-labelledby="topicOptionsTitle">
+    <div class="modal-card topic-options"><button class="modal-x" data-close="topicOptionsModal">×</button><p class="eyebrow">OPTIONS DE LA LISTE</p><h2 id="topicOptionsTitle">Ma liste</h2><button class="option-action" id="renameTopicBtn"><span>✏️</span><strong>Changer le nom</strong></button><button class="option-action" id="resetTopicBtn"><span>🧹</span><strong>Effacer la progression</strong></button><button class="option-action archive-action" id="archiveTopicBtn"><span>📦</span><strong>Archiver la liste</strong><small>La progression sera conservée</small></button></div>
+  </div>
+  <div class="modal hidden" id="renameModal" role="dialog" aria-modal="true" aria-labelledby="renameTitle">
+    <div class="modal-card rename-card"><button class="modal-x" data-close="renameModal">×</button><p class="eyebrow">RENOMMER</p><h2 id="renameTitle">Changer le nom</h2><form id="renameForm"><label for="renameInput">Nouveau nom de la liste</label><input id="renameInput" required maxlength="50"><p class="creator-error hidden" id="renameError" role="alert"></p><button type="submit" class="primary-btn">Enregistrer le nouveau nom</button></form></div>
+  </div>
   <input class="hidden" type="file" id="fileInput" accept="application/json,.json">
   <div class="toast hidden" id="toast" role="status"></div>
-  <script src="app.js?v=1.5"></script>
+  <script src="app.js?v=1.6"></script>
 </body>
 </html>
