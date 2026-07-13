@@ -11,13 +11,13 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="mascot.svg">
   <link rel="icon" href="mascot.svg">
-  <link rel="stylesheet" href="styles.css?v=1.12">
+  <link rel="stylesheet" href="styles.css?v=1.13">
   <title>Wingo — Anglais en poche</title>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <button class="brand" id="homeBtn" aria-label="Accueil"><span class="brand-dot">W</span><span class="brand-copy"><span>Wingo</span><small>v1.12</small></span></button>
+      <button class="brand" id="homeBtn" aria-label="Accueil"><span class="brand-dot">W</span><span class="brand-copy"><span>Wingo</span><small>v1.13</small></span></button>
       <div class="top-actions">
         <button class="pill" id="progressBtn" aria-label="Voir ma progression"><span>🏆</span> <strong id="masteredBadge">0</strong></button>
         <button class="icon-btn" id="shareAppBtn" aria-label="Partager Wingo" title="Partager Wingo">🔗</button>
@@ -58,12 +58,14 @@
 
       <section class="screen" id="progressScreen">
         <div class="page-head"><button class="back-btn" data-back>←</button><div><p class="eyebrow">MON PARCOURS</p><h1>Regarde tout ce chemin&nbsp;! 🚀</h1></div></div>
-        <div class="stats-grid">
-          <div class="stat-card purple"><span>🧠</span><strong id="statMastered">0</strong><small>mots appris</small></div>
-          <div class="stat-card yellow"><span>⚡</span><strong id="statAccuracy">0%</strong><small>du premier coup</small></div>
-          <div class="stat-card mint"><span>📚</span><strong id="statSessions">0</strong><small>sessions finies</small></div>
+        <div class="stats-grid progress-stats">
+          <div class="stat-card purple"><span>🌱</span><strong id="statLearned">0</strong><small>mots appris après une erreur passée</small></div>
+          <div class="stat-card yellow"><span>🧠</span><strong id="statKnown">0</strong><small>mots connus du premier coup</small></div>
+          <div class="stat-card mint time-stat"><span>⏱️</span><strong id="statTime">0 min</strong><small>temps total enregistré</small><em id="statTimeRange">Aucune session chronométrée</em></div>
+          <div class="stat-card blue"><span>📚</span><strong id="statSessions">0</strong><small>sessions enregistrées</small></div>
         </div>
-        <div class="panel"><h2>Ta progression</h2><div class="timeline" id="timeline"></div></div>
+        <div class="panel"><h2>Nouveaux mots appris par jour</h2><p class="panel-note">Un mot est appris lorsqu’il est réussi du premier coup après avoir été raté dans une session précédente.</p><div class="timeline" id="timeline"></div></div>
+        <div class="panel"><h2>Temps passé par session</h2><div class="session-history" id="sessionHistory"></div></div>
         <div class="panel"><h2>Par thème</h2><div id="themeStats"></div></div>
       </section>
     </main>
@@ -73,7 +75,7 @@
     <div class="modal-card"><div class="mascot celebrate"></div><p class="eyebrow">SESSION TERMINÉE</p><h2 id="summaryTitle">Super boulot&nbsp;!</h2><p id="summaryText"></p><div class="mini-stats" id="summaryStats"></div><button class="primary-btn" id="summaryClose">Continuer</button></div>
   </div>
   <div class="modal hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-    <div class="modal-card settings"><button class="modal-x" data-close="settingsModal">×</button><h2 id="settingsTitle">Réglages</h2><label class="toggle-row"><span><strong>Mode sombre</strong><small>Plus doux pour les yeux</small></span><input type="checkbox" id="darkToggle"></label><label class="toggle-row"><span><strong>Lire les réponses</strong><small>Prononciation anglaise</small></span><input type="checkbox" id="speechToggle" checked></label><div class="update-box hidden" id="updateBox"><strong id="updateTitle">Une nouvelle version est disponible</strong><small id="updateText">Charge la dernière version de Wingo.</small><button class="update-btn" id="updateBtn">Charger la mise à jour</button></div><button class="danger-btn" id="resetBtn">Effacer ma progression</button><p class="version">Wingo fonctionne hors connexion • v1.12</p></div>
+    <div class="modal-card settings"><button class="modal-x" data-close="settingsModal">×</button><h2 id="settingsTitle">Réglages</h2><label class="toggle-row"><span><strong>Mode sombre</strong><small>Plus doux pour les yeux</small></span><input type="checkbox" id="darkToggle"></label><label class="toggle-row"><span><strong>Lire les réponses</strong><small>Prononciation anglaise</small></span><input type="checkbox" id="speechToggle" checked></label><div class="update-box hidden" id="updateBox"><strong id="updateTitle">Une nouvelle version est disponible</strong><small id="updateText">Charge la dernière version de Wingo.</small><button class="update-btn" id="updateBtn">Charger la mise à jour</button></div><button class="danger-btn" id="resetBtn">Effacer ma progression</button><p class="version">Wingo fonctionne hors connexion • v1.13</p></div>
   </div>
   <div class="modal hidden" id="addListModal" role="dialog" aria-modal="true" aria-labelledby="addListTitle">
     <div class="modal-card list-center"><button class="modal-x" data-close="addListModal">×</button><p class="eyebrow">MES LISTES</p><h2 id="addListTitle">Gérer les listes</h2><p>Crée ta propre aventure, importe une liste partagée ou retrouve tes archives.</p><div class="list-actions"><button class="choice-btn" id="createListBtn"><span>✍️</span><strong>Créer une liste</strong><small>Ajoute tes mots et partage-les</small></button><button class="choice-btn" id="importListBtn"><span>📥</span><strong>Importer une liste</strong><small>Ouvre une liste Wingo en JSON</small></button></div><div class="saved-lists hidden" id="savedLists"><h3>Listes à partager</h3><div id="savedListItems"></div></div><div class="saved-lists hidden" id="archivedLists"><h3>Listes archivées</h3><div id="archivedListItems"></div></div></div>
@@ -89,6 +91,6 @@
   </div>
   <input class="hidden" type="file" id="fileInput" accept="application/json,.json">
   <div class="toast hidden" id="toast" role="status"></div>
-  <script src="app.js?v=1.12"></script>
+  <script src="app.js?v=1.13"></script>
 </body>
 </html>
