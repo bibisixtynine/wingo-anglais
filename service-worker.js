@@ -1,5 +1,5 @@
-var CACHE='wingo-v14';
-var FILES=['./','./index.html','./styles.css?v=1.9','./app.js?v=1.9','./manifest.webmanifest','./topics.json','./version.json','./mascot.svg'];
+var CACHE='wingo-v15';
+var FILES=['./','./index.html','./styles.css?v=1.10','./app.js?v=1.10','./manifest.webmanifest','./topics.json','./version.json','./mascot.svg'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(keys){return Promise.all(keys.map(function(k){if(k!==CACHE)return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('message',function(e){if(e.data==='SKIP_WAITING')self.skipWaiting()});
