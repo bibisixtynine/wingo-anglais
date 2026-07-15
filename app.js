@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  var APP_VERSION='1.15',shareAfterSave=false,selectedTopicId=null,editingTopicId=null;
+  var APP_VERSION='1.16',shareAfterSave=false,selectedTopicId=null,editingTopicId=null;
   var STORAGE='wingo-progress-v1', TOPICS='wingo-topics-v1';
   var fallback=[{"id":"starter","title":"Premiers mots","emoji":"🌟","color":"#eef2ff","words":[{"fr":"une pomme","en":["apple","an apple"],"image":"🍎"},{"fr":"un chat","en":["cat","a cat"],"image":"🐱"},{"fr":"une maison","en":["house","a house"],"image":"🏠"}]}];
   var state={mastered:{},wordStats:{},sessions:[],settings:{speech:true},topics:[],session:null,timer:null};

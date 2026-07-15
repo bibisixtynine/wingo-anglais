@@ -1,5 +1,5 @@
-var CACHE='wingo-v20';
-var FILES=['./','./index.html','./styles.css?v=1.15','./app.js?v=1.15','./manifest.webmanifest','./topics.json','./version.json','./mascot.svg','./icon-180.png','./icon-192.png','./icon-512.png'];
+var CACHE='wingo-v21';
+var FILES=['./','./index.html','./styles.css?v=1.16','./app.js?v=1.16','./manifest.webmanifest','./topics.json','./version.json','./mascot.svg','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return Promise.all(FILES.map(function(file){return c.add(file).catch(function(){})}))}).then(function(){return self.skipWaiting()}).catch(function(){}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(keys){return Promise.all(keys.map(function(k){if(k!==CACHE)return caches.delete(k).catch(function(){})}))}).then(function(){return self.clients.claim()}).catch(function(){}))});
 self.addEventListener('message',function(e){if(e.data==='SKIP_WAITING')self.skipWaiting()});
