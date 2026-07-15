@@ -12,13 +12,13 @@
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
   <link rel="icon" href="mascot.svg">
-  <link rel="stylesheet" href="styles.css?v=1.14">
+  <link rel="stylesheet" href="styles.css?v=1.15">
   <title>Wingo — Anglais en poche</title>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <button class="brand" id="homeBtn" aria-label="Accueil"><span class="brand-dot">W</span><span class="brand-copy"><span>Wingo</span><small>v1.14</small></span></button>
+      <button class="brand" id="homeBtn" aria-label="Accueil"><span class="brand-dot">W</span><span class="brand-copy"><span>Wingo</span><small>v1.15</small></span></button>
       <div class="top-actions">
         <button class="pill" id="progressBtn" aria-label="Voir ma progression"><span>🏆</span> <strong id="masteredBadge">0</strong></button>
         <button class="icon-btn" id="shareAppBtn" aria-label="Partager Wingo" title="Partager Wingo">🔗</button>
@@ -76,7 +76,7 @@
     <div class="modal-card"><div class="mascot celebrate"></div><p class="eyebrow">SESSION TERMINÉE</p><h2 id="summaryTitle">Super boulot&nbsp;!</h2><p id="summaryText"></p><div class="mini-stats" id="summaryStats"></div><button class="primary-btn" id="summaryClose">Continuer</button></div>
   </div>
   <div class="modal hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-    <div class="modal-card settings"><button class="modal-x" data-close="settingsModal">×</button><h2 id="settingsTitle">Réglages</h2><label class="toggle-row"><span><strong>Mode sombre</strong><small>Plus doux pour les yeux</small></span><input type="checkbox" id="darkToggle"></label><label class="toggle-row"><span><strong>Lire les réponses</strong><small>Prononciation anglaise</small></span><input type="checkbox" id="speechToggle" checked></label><div class="update-box hidden" id="updateBox"><strong id="updateTitle">Une nouvelle version est disponible</strong><small id="updateText">Charge la dernière version de Wingo.</small><button class="update-btn" id="updateBtn">Charger la mise à jour</button></div><button class="danger-btn" id="resetBtn">Effacer ma progression</button><p class="version">Wingo fonctionne hors connexion • v1.14</p></div>
+    <div class="modal-card settings"><button class="modal-x" data-close="settingsModal">×</button><h2 id="settingsTitle">Réglages</h2><label class="toggle-row"><span><strong>Mode sombre</strong><small>Plus doux pour les yeux</small></span><input type="checkbox" id="darkToggle"></label><label class="toggle-row"><span><strong>Lire les réponses</strong><small>Prononciation anglaise</small></span><input type="checkbox" id="speechToggle" checked></label><div class="update-box hidden" id="updateBox"><strong id="updateTitle">Une nouvelle version est disponible</strong><small id="updateText">Charge la dernière version de Wingo.</small><button class="update-btn" id="updateBtn">Charger la mise à jour</button></div><button class="danger-btn" id="resetBtn">Effacer ma progression</button><p class="version">Wingo fonctionne hors connexion • v1.15</p></div>
   </div>
   <div class="modal hidden" id="addListModal" role="dialog" aria-modal="true" aria-labelledby="addListTitle">
     <div class="modal-card list-center"><button class="modal-x" data-close="addListModal">×</button><p class="eyebrow">MES LISTES</p><h2 id="addListTitle">Gérer les listes</h2><p>Crée ta propre aventure, importe une liste partagée ou retrouve tes archives.</p><div class="list-actions"><button class="choice-btn" id="createListBtn"><span>✍️</span><strong>Créer une liste</strong><small>Ajoute tes mots et partage-les</small></button><button class="choice-btn" id="importListBtn"><span>📥</span><strong>Importer une liste</strong><small>Ouvre une liste Wingo en JSON</small></button></div><div class="saved-lists hidden" id="savedLists"><h3>Listes à partager</h3><div id="savedListItems"></div></div><div class="saved-lists hidden" id="archivedLists"><h3>Listes archivées</h3><div id="archivedListItems"></div></div></div>
@@ -92,6 +92,6 @@
   </div>
   <input class="hidden" type="file" id="fileInput" accept="application/json,.json">
   <div class="toast hidden" id="toast" role="status"></div>
-  <script src="app.js?v=1.14"></script>
+  <script src="app.js?v=1.15"></script>
 </body>
 </html>
